@@ -44,7 +44,7 @@ body::before {
   top: 7rem;
   right: 4%;
   background: var(--accent);
-  opacity: 0.9;
+  opacity: 0.1;
   filter: blur(0);
 }
 
@@ -160,6 +160,11 @@ ul {
 .site-nav a {
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 800;
 }
 
 .button {
@@ -431,6 +436,356 @@ ul {
     linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 245, 241, 0.98));
 }
 
+.homepage-japan-gallery {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-top: 1.25rem;
+}
+
+.homepage-japan-copy h2 {
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.homepage-japan-copy > p:not(.eyebrow) {
+  margin-top: 1.2rem;
+}
+
+.homepage-japan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.homepage-japan-shot {
+  position: relative;
+  min-height: 14rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.3rem;
+  background: #ece8e1;
+}
+
+.homepage-japan-shot-wide {
+  grid-column: 1 / -1;
+  min-height: 19rem;
+}
+
+.homepage-japan-shot::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0;
+  background: linear-gradient(transparent, rgba(16, 14, 12, 0.74));
+}
+
+.homepage-japan-shot img {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+  transition: transform 650ms ease;
+}
+
+.homepage-japan-shot:hover img {
+  transform: scale(1.035);
+}
+
+.homepage-japan-shot figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 0.95rem;
+  left: 1rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #fff;
+}
+
+.homepage-japan-shot figcaption span {
+  font: 800 1.4rem var(--display-font);
+}
+
+.homepage-japan-shot figcaption small {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.japan-bridge {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.japan-bridge-photo {
+  position: relative;
+  width: 75%;
+  min-height: 25.5rem;
+  justify-self: center;
+}
+
+.japan-bridge-photo::before {
+  content: "";
+  position: absolute;
+  width: 82%;
+  height: 82%;
+  right: -1rem;
+  bottom: -1rem;
+  border-radius: 1.75rem;
+  background: var(--accent);
+}
+
+.japan-bridge-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  border-radius: 1.75rem;
+  filter: saturate(0.88) contrast(1.03);
+}
+
+.photo-label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  font: 700 0.78rem var(--display-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.japan-bridge-copy h2 {
+  max-width: 16ch;
+  font-size: clamp(2.7rem, 5vw, 4.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.japan-bridge-copy > p {
+  max-width: 40rem;
+  margin-top: 1.35rem;
+  font-size: 1.05rem;
+}
+
+.japan-bridge-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0;
+}
+
+.japan-bridge-notes span {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.flag-stack {
+  display: flex;
+  align-items: center;
+}
+
+.mini-flag {
+  position: relative;
+  display: inline-block;
+  width: 2rem;
+  height: 1.35rem;
+  overflow: hidden;
+  border-radius: 0.16rem;
+  border: 1px solid rgba(29, 26, 22, 0.12);
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(29, 26, 22, 0.08);
+}
+
+.flag-stack .mini-flag {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: -0.35rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(29, 26, 22, 0.08);
+}
+
+.flag-us {
+  background: repeating-linear-gradient(#c5172e 0 0.15rem, #fff 0.15rem 0.3rem);
+}
+
+.flag-us::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 58%;
+  background: #29467c;
+}
+
+.flag-uk {
+  background:
+    linear-gradient(90deg, transparent 42%, #c5172e 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 38%, #c5172e 38% 62%, transparent 62%),
+    linear-gradient(34deg, transparent 43%, #fff 43% 49%, #c5172e 49% 54%, #fff 54% 60%, transparent 60%),
+    linear-gradient(-34deg, transparent 43%, #fff 43% 49%, #c5172e 49% 54%, #fff 54% 60%, transparent 60%),
+    #29467c;
+}
+
+.flag-india {
+  background: linear-gradient(#f28c28 0 33%, #fff 33% 66%, #25864b 66%);
+}
+
+.flag-india::after,
+.flag-korea::after,
+.flag-australia::after,
+.flag-brazil::after,
+.flag-canada::after {
+  content: "";
+  position: absolute;
+}
+
+.flag-india::after {
+  top: 50%;
+  left: 50%;
+  width: 0.34rem;
+  height: 0.34rem;
+  border: 1px solid #29467c;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.flag-germany {
+  background: linear-gradient(#1d1a16 0 33%, #c5172e 33% 66%, #efc536 66%);
+}
+
+.flag-france {
+  background: linear-gradient(90deg, #29467c 0 33%, #fff 33% 66%, #c5172e 66%);
+}
+
+.flag-singapore {
+  background: linear-gradient(#d92335 0 50%, #fff 50%);
+}
+
+.flag-singapore::before {
+  content: "☾";
+  position: absolute;
+  top: -0.15rem;
+  left: 0.15rem;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.flag-korea {
+  background: #fff;
+}
+
+.flag-korea::after {
+  top: 50%;
+  left: 50%;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: linear-gradient(#c5172e 0 50%, #29467c 50%);
+  transform: translate(-50%, -50%);
+}
+
+.flag-australia {
+  background:
+    linear-gradient(90deg, transparent 42%, #c5172e 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 38%, #c5172e 38% 62%, transparent 62%),
+    #29467c;
+}
+
+.flag-australia::after {
+  right: 0.3rem;
+  bottom: 0.2rem;
+  color: #fff;
+  content: "✦";
+  font-size: 0.55rem;
+}
+
+.flag-brazil {
+  background: #25864b;
+}
+
+.flag-brazil::after {
+  top: 50%;
+  left: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: #29467c;
+  box-shadow: 0 0 0 0.3rem #efc536;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.flag-canada {
+  background: linear-gradient(90deg, #c5172e 0 25%, #fff 25% 75%, #c5172e 75%);
+}
+
+.flag-canada::after {
+  top: 50%;
+  left: 50%;
+  color: #c5172e;
+  content: "◆";
+  font-size: 0.65rem;
+  transform: translate(-50%, -50%);
+}
+
+.flag-japan {
+  background: #fff;
+}
+
+.flag-japan::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #c5172e;
+  transform: translate(-50%, -50%);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  color: var(--text);
+  font-family: var(--display-font);
+  font-weight: 800;
+  border-bottom: 2px solid var(--accent);
+}
+
+.text-link span {
+  color: var(--accent);
+  transition: transform 180ms ease;
+}
+
+.text-link:hover span {
+  transform: translateX(0.2rem);
+}
+
 .brand-wall {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 1.5rem;
@@ -524,6 +879,12 @@ ul {
   align-items: start;
 }
 
+.about-panel > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  font-size: 1.02rem;
+}
+
 .profile-card ul {
   display: grid;
   gap: 0.9rem;
@@ -586,6 +947,428 @@ ul {
   font-family: var(--display-font);
 }
 
+.japan-page::before {
+  width: 31rem;
+  height: 31rem;
+  right: -8rem;
+  top: 7rem;
+  opacity: 0.12;
+}
+
+.city-postcards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+
+.city-postcard {
+  position: relative;
+  min-height: 23rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.city-postcard-yokohama {
+  margin-top: 2.5rem;
+}
+
+.city-postcard::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(18, 16, 13, 0.82));
+  pointer-events: none;
+}
+
+.city-postcard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.city-postcard:hover img {
+  transform: scale(1.025);
+}
+
+.city-postcard figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 1.5rem;
+  bottom: 1.4rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #fff;
+}
+
+.city-postcard figcaption span {
+  font: 800 clamp(2rem, 4vw, 3.25rem) var(--display-font);
+}
+
+.city-postcard figcaption small {
+  max-width: 15rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.japan-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+  padding-top: 5rem;
+}
+
+.global-route {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.global-route strong {
+  margin-left: 0.5rem;
+  color: var(--accent);
+  font: 800 0.74rem var(--display-font);
+  letter-spacing: 0.14em;
+}
+
+.hero-flags {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.route-line {
+  position: relative;
+  width: 4.5rem;
+  height: 1px;
+  background: var(--line);
+}
+
+.route-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -0.2rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-top: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.japan-hero h1 {
+  max-width: 12ch;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+
+.japan-lead {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  font-size: 1.12rem;
+}
+
+.japan-trust-note {
+  margin-top: 1rem;
+  font: 700 0.86rem var(--display-font);
+}
+
+.japan-portrait {
+  width: 75%;
+  justify-self: center;
+  margin: 0;
+  transform: rotate(1.5deg);
+}
+
+.portrait-frame {
+  position: relative;
+  padding: 0.65rem;
+  background: #fff;
+  box-shadow: 0 28px 70px rgba(29, 26, 22, 0.16);
+}
+
+.portrait-frame::before {
+  content: "MEMBER / COMMUNITY";
+  position: absolute;
+  z-index: 1;
+  top: 1.4rem;
+  right: -2.2rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--accent);
+  color: #fff;
+  font: 800 0.68rem var(--display-font);
+  letter-spacing: 0.11em;
+  transform: rotate(8deg);
+}
+
+.japan-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.85);
+}
+
+.japan-portrait figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.2rem 0;
+  font: 700 0.78rem var(--display-font);
+}
+
+.japan-portrait figcaption span {
+  color: var(--muted);
+}
+
+.japan-intro-band {
+  display: grid;
+  grid-template-columns: auto minmax(280px, 1fr) minmax(280px, 0.85fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.flag-marquee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.japan-intro-band > p:last-child {
+  font-size: 0.92rem;
+}
+
+.support-route {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.support-card {
+  position: relative;
+  min-height: 25rem;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 44px rgba(34, 28, 18, 0.05);
+}
+
+.support-card:nth-child(even) {
+  margin-top: 2rem;
+}
+
+.support-card.featured {
+  background: #201b17;
+  border-color: #201b17;
+  box-shadow: 0 24px 56px rgba(32, 27, 23, 0.2);
+}
+
+.support-card.featured h3,
+.support-card.featured p,
+.support-card.featured li {
+  color: #fff;
+}
+
+.route-number {
+  color: var(--accent);
+  font: 800 0.78rem var(--display-font);
+  letter-spacing: 0.14em;
+}
+
+.route-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 2rem 0 2.5rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 1.6rem var(--display-font);
+}
+
+.featured .route-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.support-card h3 {
+  font-size: 1.35rem;
+}
+
+.support-card p {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.support-card ul {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.support-card li {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.featured li {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.yokohama-story-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.7fr);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #f5f2ed;
+}
+
+.story-copy {
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+.story-copy h2,
+.japan-contact-panel h2 {
+  max-width: 14ch;
+  font-size: clamp(2.3rem, 4.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.story-copy > p:not(.eyebrow) {
+  max-width: 44rem;
+  margin-top: 1.2rem;
+}
+
+.story-copy .text-link {
+  margin-top: 1.5rem;
+}
+
+.story-notes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 34rem;
+  padding: 2rem;
+  background:
+    linear-gradient(rgba(197, 23, 46, 0.92), rgba(197, 23, 46, 0.92)),
+    url("img/yokohama.webp") center / cover;
+  color: #fff;
+}
+
+.story-stamp {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font: 800 0.72rem var(--display-font);
+  letter-spacing: 0.15em;
+}
+
+.story-japanese {
+  color: #fff;
+  font-family: serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.story-notes > p:not(.story-japanese) {
+  max-width: 20rem;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.story-coordinates {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font: 700 0.78rem var(--display-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.japan-timeline .timeline-step {
+  min-height: 16rem;
+}
+
+.japan-timeline .timeline-step:nth-child(2) {
+  transform: translateY(2rem);
+}
+
+.japan-contact-panel {
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  align-items: center;
+  gap: 3rem;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.japan-contact-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.japan-email {
+  font: 700 0.9rem var(--display-font);
+  border-bottom: 1px solid var(--text);
+}
+
+.mascot-note {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 31rem;
+  margin-top: 2rem;
+  padding: 0.7rem 1rem 0.7rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  transform: rotate(-1deg);
+  box-shadow: 0 12px 28px rgba(34, 28, 18, 0.06);
+}
+
+.mascot-note img {
+  width: 4.1rem;
+  height: 4.1rem;
+  flex: 0 0 auto;
+}
+
+.mascot-note p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.mascot-note strong {
+  display: block;
+  font-family: var(--display-font);
+}
+
+.mascot-note-light {
+  background: rgba(255, 255, 255, 0.62);
+}
+
 .contact-primary-label {
   color: var(--accent);
   font-size: 0.8rem;
@@ -636,6 +1419,16 @@ ul {
   border-top: 1px solid rgba(29, 26, 22, 0.08);
 }
 
+.footer-love {
+  color: var(--text);
+  font-family: var(--display-font);
+  font-weight: 700;
+}
+
+.footer-love span {
+  color: var(--accent);
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(26px);
@@ -666,6 +1459,50 @@ ul {
   .services-grid,
   .proof-grid {
     grid-template-columns: 1fr;
+  }
+
+  .japan-bridge,
+  .japan-hero,
+  .yokohama-story-card,
+  .japan-contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-japan-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-japan-copy h2 {
+    max-width: 15ch;
+  }
+
+  .support-route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .japan-intro-band {
+    grid-template-columns: 1fr;
+  }
+
+  .city-postcards {
+    grid-template-columns: 1fr;
+  }
+
+  .city-postcard-yokohama {
+    margin-top: 0;
+  }
+
+  .japan-portrait {
+    width: min(75%, 25.5rem);
+    margin: 1rem auto 0;
+  }
+
+  .story-notes {
+    min-height: 28rem;
+  }
+
+  .japan-timeline .timeline-step:nth-child(2) {
+    transform: none;
   }
 
   .hero-copy h1 {
@@ -714,7 +1551,7 @@ ul {
     height: 14rem;
     top: 7rem;
     right: -3.5rem;
-    opacity: 0.95;
+    opacity: 0.1;
   }
 
   .hero-actions {
@@ -723,6 +1560,19 @@ ul {
 
   .contact-actions {
     grid-auto-flow: row;
+  }
+
+  .japan-hero {
+    padding-top: 3rem;
+  }
+
+  .global-route {
+    flex-wrap: wrap;
+  }
+
+  .global-route strong {
+    flex-basis: 100%;
+    margin-left: 0;
   }
 
   .contact-primary-button {
@@ -745,17 +1595,131 @@ ul {
 
   .site-footer {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
   }
 }
 
 @media (max-width: 640px) {
+  body {
+    overflow-x: clip;
+  }
+
+  .page-shell {
+    width: min(calc(100% - 1rem), var(--max-width));
+  }
+
   .section {
     padding: 2.8rem 0;
   }
 
+  .site-header {
+    position: relative;
+    top: 0;
+    padding: 1rem 0.85rem;
+  }
+
+  .site-nav {
+    gap: 0.75rem 0.9rem;
+  }
+
+  .site-nav a {
+    font-size: 0.86rem;
+  }
+
+  .brand {
+    max-width: 100%;
+  }
+
+  .brand-text strong {
+    font-size: 0.9rem;
+  }
+
+  .eyebrow,
+  .panel-label,
+  .profile-kicker,
+  .card-index {
+    font-size: clamp(0.82rem, 4.6vw, 1.25rem);
+    letter-spacing: 0.1em;
+  }
+
   .brand-wall {
     grid-template-columns: 1fr;
+  }
+
+  .homepage-japan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-japan-shot-wide {
+    grid-column: auto;
+    min-height: 17rem;
+  }
+
+  .homepage-japan-shot {
+    min-height: 16rem;
+  }
+
+  .japan-bridge-photo {
+    width: min(82%, 21rem);
+    min-height: 21rem;
+  }
+
+  .japan-bridge-copy h2 {
+    font-size: clamp(2.25rem, 10vw, 3.2rem);
+  }
+
+  .support-route {
+    grid-template-columns: 1fr;
+  }
+
+  .support-card,
+  .support-card:nth-child(even) {
+    min-height: auto;
+    margin-top: 0;
+  }
+
+  .route-icon {
+    margin: 1.4rem 0;
+  }
+
+  .japan-portrait figcaption {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .japan-portrait {
+    width: min(80%, 22rem);
+    transform: none;
+  }
+
+  .portrait-frame::before {
+    right: -0.5rem;
+  }
+
+  .japan-intro-band {
+    padding: 2rem 0;
+  }
+
+  .story-copy {
+    padding: 2rem 1.25rem;
+  }
+
+  .japan-contact-panel {
+    gap: 1.5rem;
+  }
+
+  .city-postcard {
+    min-height: 18rem;
+  }
+
+  .city-postcard figcaption {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .city-postcard figcaption small {
+    text-align: left;
   }
 
   .hero-copy h1,
@@ -768,6 +1732,39 @@ ul {
 
   .hero-intro {
     font-size: 1rem;
+  }
+
+  .hero-actions,
+  .hero-actions .button,
+  .hero-actions > a,
+  .hero-actions > button {
+    width: 100%;
+  }
+
+  .japan-hero h1 {
+    font-size: clamp(2.65rem, 12vw, 4.2rem);
+  }
+
+  .japan-lead {
+    font-size: 1rem;
+  }
+
+  .mascot-note {
+    max-width: 100%;
+    transform: none;
+  }
+
+  .mascot-note img {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .global-route {
+    gap: 0.5rem;
+  }
+
+  .hero-flags {
+    gap: 0.2rem;
   }
 
   .hero-grid {
